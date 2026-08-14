@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Nishi Beta</title>
+
+<!-- Google Fonts CDN: Poppins for bold headings, Dancing Script for romantic cursive accents -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --pink:#ff6fa5;
+    --pink-deep:#d6336c;
+    --purple:#6a3093;
+    --purple-deep:#3d1a54;
+    --gold:#f7c948;
+    --cream:#fff8f0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Poppins', sans-serif;
+    color:var(--cream);
+    background:
+      radial-gradient(circle at 15% 10%, rgba(247,201,72,0.18), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(255,111,165,0.25), transparent 45%),
+      radial-gradient(circle at 50% 90%, rgba(106,48,147,0.4), transparent 50%),
+      linear-gradient(160deg, var(--purple-deep) 0%, var(--purple) 45%, var(--pink-deep) 100%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+    min-height:100vh;
+    position:relative;
+  }
+
+  .script{font-family:'Dancing Script', cursive;}
+
+  /* ================= INTRO OVERLAY ================= */
+  #introOverlay{
+    position:fixed; inset:0; z-index:100;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(160deg, var(--purple-deep), var(--pink-deep));
+    animation: fadeOutIntro 0.8s ease forwards;
+    animation-delay:2.4s;
+  }
+  @keyframes fadeOutIntro{
+    to{ opacity:0; visibility:hidden; pointer-events:none; }
+  }
+  .intro-text{
+    font-size:clamp(22px, 5vw, 34px);
+    text-align:center;
+    color:var(--gold);
+    font-family:'Dancing Script', cursive;
+    font-weight:700;
+    animation: pulseIn 2s ease infinite;
+  }
+  @keyframes pulseIn{
+    0%,100%{transform:scale(1); opacity:0.85;}
+    50%{transform:scale(1.06); opacity:1;}
+  }
+
+  /* ================= AMBIENT LAYERS (stars / floating hearts / balloons) ================= */
+  #starsLayer, #heartsLayer, #balloonsLayer{
+    position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden;
+  }
+  .star{
+    position:absolute; border-radius:50%; background:var(--gold);
+    animation: twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:0.15;} 50%{opacity:0.9;}
+  }
+  .floating-heart{
+    position:absolute; bottom:-10%; font-size:20px; opacity:0.8;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    10%{ opacity:0.9; }
+    100%{ transform:translateY(-115vh) translateX(20px) rotate(25deg); opacity:0; }
+  }
+  .balloon{
+    position:absolute; bottom:-15%; width:46px; height:60px;
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: balloonRise linear infinite;
+  }
+  .balloon::after{
+    content:""; position:absolute; left:50%; top:100%;
+    width:2px; height:50px; background:rgba(255,248,240,0.5); transform:translateX(-50%);
+  }
+  @keyframes balloonRise{
+    to{ transform:translateY(-130vh) rotate(6deg); }
+  }
+
+  /* ================= CONFETTI CANVAS ================= */
+  #confettiCanvas{ position:fixed; inset:0; pointer-events:none; z-index:6; }
+
+  /* ================= LAYOUT ================= */
+  .section{
+    position:relative; z-index:3;
+    max-width:920px; margin:0 auto;
+    padding:70px 22px;
+  }
+  .glow-text{
+    text-shadow: 0 0 18px rgba(247,201,72,0.6), 0 0 40px rgba(255,111,165,0.4);
+  }
+
+  /* ---- Hero ---- */
+  .hero{ text-align:center; padding-top:90px; }
+  .hero .emoji-row{ font-size:34px; margin-bottom:10px; }
+  h1{
+    font-size:clamp(32px, 8vw, 62px);
+    font-weight:800;
+    line-height:1.15;
+    color:var(--cream);
+    margin-bottom:18px;
+  }
+  h1 .accent{ color:var(--gold); }
+  .subheading{
+    font-family:'Dancing Script', cursive;
+    font-size:clamp(20px, 4.5vw, 28px);
+    color:#ffe3ee;
+    font-weight:600;
+  }
+
+  /* ---- Audio player ---- */
+  .audio-card{
+    margin:34px auto 0; max-width:420px;
+    background:rgba(255,248,240,0.08);
+    border:1px solid rgba(255,248,240,0.25);
+    border-radius:18px;
+    padding:18px 20px;
+    backdrop-filter: blur(6px);
+  }
+  .audio-title{ font-size:13px; letter-spacing:1px; text-transform:uppercase; color:var(--gold); margin-bottom:12px; text-align:center; font-weight:700;}
+  .audio-controls{ display:flex; align-items:center; gap:14px; justify-content:center; flex-wrap:wrap; }
+  #playPauseBtn{
+    background:linear-gradient(135deg, var(--gold), var(--pink));
+    border:none; color:var(--purple-deep); font-weight:700;
+    padding:12px 22px; border-radius:999px; cursor:pointer; font-family:'Poppins',sans-serif;
+    transition:transform 0.15s ease;
+  }
+  #playPauseBtn:hover{ transform:translateY(-2px) scale(1.03); }
+  .volume-row{ display:flex; align-items:center; gap:8px; font-size:13px; }
+  #volumeSlider{ accent-color: var(--pink); }
+  #audioHint{
+    margin-top:10px; font-size:11px; text-align:center; color:rgba(255,248,240,0.6);
+  }
+
+  /* ---- Message card ---- */
+  .message-card{
+    background:rgba(255,248,240,0.07);
+    border:1px solid rgba(255,248,240,0.2);
+    border-radius:22px;
+    padding:36px 28px;
+    text-align:center;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+  .message-card h2{
+    font-family:'Dancing Script', cursive;
+    font-size:clamp(26px, 5vw, 34px);
+    color:var(--gold);
+    margin-bottom:18px;
+  }
+  #typedMessage{
+    font-size:15.5px; line-height:1.9; color:#fff2f7;
+    white-space:pre-line;
+    min-height:220px;
+  }
+  .cursor{ display:inline-block; width:2px; background:var(--gold); animation:blink 0.8s steps(1) infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  /* ---- Surprise button ---- */
+  .surprise-wrap{ text-align:center; margin-top:50px; }
+  #surpriseBtn{
+    font-family:'Poppins', sans-serif;
+    font-weight:700; font-size:17px;
+    padding:16px 32px; border-radius:999px; border:none;
+    background:linear-gradient(135deg, var(--pink), var(--purple));
+    color:var(--cream); cursor:pointer;
+    box-shadow:0 14px 34px rgba(214,51,108,0.4);
+    transition:transform 0.15s ease;
+  }
+  #surpriseBtn:hover{ transform:translateY(-3px) scale(1.03); }
+  #surpriseMessage{
+    margin-top:26px; max-width:520px; margin-left:auto; margin-right:auto;
+    font-family:'Dancing Script', cursive;
+    font-size:22px; color:var(--gold);
+    opacity:0; transform:translateY(12px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  #surpriseMessage.show{ opacity:1; transform:translateY(0); }
+
+  /* ---- Photos ---- */
+  .section-title{
+    text-align:center; font-size:clamp(24px,5vw,32px);
+    font-family:'Dancing Script', cursive; color:var(--gold);
+    margin-bottom:36px;
+  }
+  .photo-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));
+    gap:22px;
+  }
+  .polaroid{
+    background:var(--cream);
+    padding:10px 10px 26px;
+    border-radius:6px;
+    box-shadow:0 14px 30px rgba(0,0,0,0.3);
+    transform:rotate(var(--tilt));
+    transition:transform 0.2s ease;
+  }
+  .polaroid:nth-child(1){ --tilt:-4deg; }
+  .polaroid:nth-child(2){ --tilt:3deg; }
+  .polaroid:nth-child(3){ --tilt:-2deg; }
+  .polaroid:nth-child(4){ --tilt:4deg; }
+  .polaroid:nth-child(5){ --tilt:-3deg; }
+  .polaroid:hover{ transform:rotate(0deg) scale(1.04); }
+  .polaroid img{
+    width:100%; aspect-ratio:1/1; object-fit:cover; display:block; border-radius:2px;
+    background:linear-gradient(135deg, #f0d9c8, #e8c4d8);
+  }
+  .polaroid .cap{
+    text-align:center; color:#5a3a2a; font-size:12px; margin-top:8px; font-weight:600;
+  }
+  /* Fallback shown when a photo file is missing (onerror swaps src to a data-placeholder look) */
+  .polaroid img.missing{
+    display:flex; align-items:center; justify-content:center;
+    color:#a4718f; font-size:11px; text-align:center; padding:10px;
+  }
+
+  /* ---- Special message ---- */
+  .special-quote{
+    text-align:center; font-family:'Dancing Script', cursive;
+    font-size:clamp(22px, 4.5vw, 30px); line-height:1.6; color:#fff2f7;
+  }
+  .special-quote .name{ color:var(--gold); }
+
+  /* ---- Final section ---- */
+  .final{
+    text-align:center; padding:80px 22px 60px;
+  }
+  .final h2{
+    font-size:clamp(26px, 6vw, 40px); font-weight:800; color:var(--gold);
+    margin-bottom:14px;
+  }
+  .final p{ font-size:15px; letter-spacing:0.5px; color:#ffe3ee; }
+
+  footer{
+    position:relative; z-index:3;
+    text-align:center; padding:24px; font-size:11px; color:rgba(255,248,240,0.45);
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ INTRO OVERLAY (fades out automatically) ============ -->
+<div id="introOverlay">
+  <div class="intro-text">✨ Getting your surprise ready ✨</div>
+</div>
+
+<!-- ============ AMBIENT BACKGROUND LAYERS ============ -->
+<div id="starsLayer"></div>
+<div id="heartsLayer"></div>
+<div id="balloonsLayer"></div>
+<canvas id="confettiCanvas"></canvas>
+
+<!-- ============ HERO ============ -->
+<section class="section hero">
+  <div class="emoji-row">🎂 🎈 🌸</div>
+  <h1 class="glow-text">Happy Birthday <span class="accent">Nishi Beta</span> 🎂</h1>
+  <p class="subheading">"Tumhara har din khushiyon, pyaar aur muskurahat se bhara rahe" ❤️</p>
+
+  <!-- ============ AUDIO PLAYER ============ -->
+  <!--
+    AUDIO FILE INSTRUCTIONS:
+    Put your legally obtained birthday song file in the SAME folder as this
+    index.html, named exactly "birthday-song.mp3". The <audio> tag below
+    already points to that filename — nothing else needs to change.
+  -->
+  <audio id="bgAudio" src="birthday-song.mp3" preload="auto"></audio>
+  <div class="audio-card">
+    <div class="audio-title">🎵 Birthday Song</div>
+    <div class="audio-controls">
+      <button id="playPauseBtn">▶ Play Song</button>
+      <div class="volume-row">
+        <span>🔉</span>
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.8">
+      </div>
+    </div>
+    <div id="audioHint">Tap play — browsers block autoplay until you interact with the page.</div>
+  </div>
+</section>
+
+<!-- ============ MESSAGE CARD ============ -->
+<section class="section">
+  <div class="message-card">
+    <h2>A message for you</h2>
+    <div id="typedMessage"></div>
+  </div>
+
+  <div class="surprise-wrap">
+    <button id="surpriseBtn">🎁 Open Your Birthday Surprise</button>
+    <div id="surpriseMessage">
+      Nishi Beta, you are truly special.<br>
+      May this new year of your life bring you endless happiness,<br>
+      beautiful memories and lots of reasons to smile. ❤️✨
+    </div>
+  </div>
+</section>
+
+<!-- ============ PHOTO MEMORIES ============ -->
+<!--
+  PHOTO INSTRUCTIONS:
+  Put your photo files in the same folder as this index.html, named exactly:
+  photo1.jpg, photo2.jpg, photo3.jpg, photo4.jpg, photo5.jpg
+  Each <img> tag below already points to those filenames.
+  If a file is missing, a soft placeholder box is shown instead of a broken image icon.
+-->
+<section class="section">
+  <div class="section-title">Beautiful Memories ❤️</div>
+  <div class="photo-grid">
+    <div class="polaroid"><img src="photo1.jpg" alt="Memory 1" onerror="this.classList.add('missing'); this.removeAttribute('src'); this.textContent='Add photo1.jpg here';"><div class="cap">Memory One</div></div>
+    <div class="polaroid"><img src="photo2.jpg" alt="Memory 2" onerror="this.classList.add('missing'); this.removeAttribute('src'); this.textContent='Add photo2.jpg here';"><div class="cap">Memory Two</div></div>
+    <div class="polaroid"><img src="photo3.jpg" alt="Memory 3" onerror="this.classList.add('missing'); this.removeAttribute('src'); this.textContent='Add photo3.jpg here';"><div class="cap">Memory Three</div></div>
+    <div class="polaroid"><img src="photo4.jpg" alt="Memory 4" onerror="this.classList.add('missing'); this.removeAttribute('src'); this.textContent='Add photo4.jpg here';"><div class="cap">Memory Four</div></div>
+    <div class="polaroid"><img src="photo5.jpg" alt="Memory 5" onerror="this.classList.add('missing'); this.removeAttribute('src'); this.textContent='Add photo5.jpg here';"><div class="cap">Memory Five</div></div>
+  </div>
+</section>
+
+<!-- ============ SPECIAL MESSAGE ============ -->
+<section class="section">
+  <p class="special-quote">
+    Some people make life more beautiful just by being a part of it…<br>
+    You are one of them, <span class="name">Nishi Beta</span>. ❤️
+  </p>
+</section>
+
+<!-- ============ FINAL SECTION ============ -->
+<section class="final">
+  <h2>Once Again…</h2>
+  <h2>🎂 HAPPY BIRTHDAY NISHI BETA 🎂</h2>
+  <p>❤️ Stay Happy • Stay Blessed • Keep Smiling ❤️</p>
+</section>
+
+<footer>made with love, for Nishi's birthday</footer>
+
+<script>
+  /* =========================================================
+     AMBIENT BACKGROUND: stars, floating hearts, balloons
+     ========================================================= */
+  const starsLayer = document.getElementById('starsLayer');
+  for(let i=0;i<40;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = 1 + Math.random()*2.5;
+    s.style.width = size+'px';
+    s.style.height = size+'px';
+    s.style.left = Math.random()*100+'vw';
+    s.style.top = Math.random()*100+'vh';
+    s.style.animationDuration = (2 + Math.random()*3)+'s';
+    s.style.animationDelay = (Math.random()*3)+'s';
+    starsLayer.appendChild(s);
+  }
+
+  const heartsLayer = document.getElementById('heartsLayer');
+  const heartEmojis = ['❤️','💕','💖','🌸'];
+  function spawnHeart(){
+    const h = document.createElement('div');
+    h.className = 'floating-heart';
+    h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+    h.style.left = Math.random()*100+'vw';
+    const duration = 9 + Math.random()*6;
+    h.style.animationDuration = duration+'s';
+    h.style.fontSize = (14 + Math.random()*14)+'px';
+    heartsLayer.appendChild(h);
+    setTimeout(()=>h.remove(), duration*1000+300);
+  }
+  setInterval(spawnHeart, 700);
+
+  const balloonsLayer = document.getElementById('balloonsLayer');
+  const balloonColors = ['#ff6fa5','#f7c948','#c9a2ff','#ff9ecb','#ffd88a'];
+  function spawnBalloon(){
+    const b = document.createElement('div');
+    b.className = 'balloon';
+    b.style.left = Math.random()*94+'vw';
+    b.style.background = balloonColors[Math.floor(Math.random()*balloonColors.length)];
+    const duration = 10 + Math.random()*6;
+    b.style.animationDuration = duration+'s';
+    balloonsLayer.appendChild(b);
+    setTimeout(()=>b.remove(), duration*1000+300);
+  }
+  setInterval(spawnBalloon, 1400);
+  for(let i=0;i<4;i++) setTimeout(spawnBalloon, i*350);
+
+  /* =========================================================
+     CONFETTI CANVAS
+     ========================================================= */
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  function resizeCanvas(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  let confettiParticles = [];
+  function burstConfetti(count = 150){
+    for(let i=0;i<count;i++){
+      confettiParticles.push({
+        x: Math.random()*canvas.width,
+        y: -20 - Math.random()*canvas.height*0.3,
+        vx: (Math.random()-0.5)*3,
+        vy: 2 + Math.random()*3,
+        size: 5 + Math.random()*6,
+        color: balloonColors[Math.floor(Math.random()*balloonColors.length)],
+        rot: Math.random()*360,
+        vr: (Math.random()-0.5)*10,
+        life: 0
+      });
+    }
+  }
+  function animateConfetti(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    confettiParticles.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr; p.life++;
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*0.6);
+      ctx.restore();
+    });
+    confettiParticles = confettiParticles.filter(p=>p.y < canvas.height+30 && p.life<500);
+    requestAnimationFrame(animateConfetti);
+  }
+  animateConfetti();
+  // gentle confetti as soon as the intro fades
+  setTimeout(()=>burstConfetti(120), 2500);
+
+  /* =========================================================
+     TYPED / REVEAL BIRTHDAY MESSAGE
+     ========================================================= */
+  const fullMessage =
+`Happy Birthday Nishi Beta ❤️🎂
+
+Aaj ka din bahut special hai, kyunki aaj ek bahut hi special insaan ka birthday hai.
+Tumhari zindagi hamesha khushiyon, pyaar, success aur beautiful memories se bhari rahe.
+Tumhare chehre ki smile hamesha aise hi bani rahe aur tumhare saare dreams poore hon.
+
+God bless you always. ❤️
+Once again, Happy Birthday Nishi Beta! 🎂✨🌸`;
+
+  const typedEl = document.getElementById('typedMessage');
+  let typeIndex = 0;
+  function typeWriter(){
+    if(typeIndex <= fullMessage.length){
+      typedEl.innerHTML = fullMessage.slice(0, typeIndex).replace(/\n/g,'<br>') + '<span class="cursor">&nbsp;</span>';
+      typeIndex++;
+      setTimeout(typeWriter, 22);
+    } else {
+      typedEl.innerHTML = fullMessage.replace(/\n/g,'<br>');
+    }
+  }
+  setTimeout(typeWriter, 2600); // start after intro overlay fades
+
+  /* =========================================================
+     SURPRISE BUTTON
+     ========================================================= */
+  document.getElementById('surpriseBtn').addEventListener('click', () => {
+    document.getElementById('surpriseMessage').classList.add('show');
+    burstConfetti(220);
+    for(let i=0;i<12;i++) setTimeout(spawnHeart, i*80);
+  });
+
+  /* =========================================================
+     AUDIO PLAYER (song file: birthday-song.mp3, see comment above)
+     ========================================================= */
+  const audio = document.getElementById('bgAudio');
+  const playPauseBtn = document.getElementById('playPauseBtn');
+  const volumeSlider = document.getElementById('volumeSlider');
+  const audioHint = document.getElementById('audioHint');
+  audio.volume = 0.8;
+  audio.loop = false; // set to true if you'd like the song to repeat
+
+  function setPlayingUI(isPlaying){
+    playPauseBtn.textContent = isPlaying ? '⏸ Pause Song' : '▶ Play Song';
+  }
+
+  // Try to autoplay once the intro finishes; browsers will likely block this
+  // until the user interacts with the page, which is expected behavior.
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      audio.play().then(() => {
+        setPlayingUI(true);
+        audioHint.textContent = 'Playing now 🎶';
+      }).catch(() => {
+        setPlayingUI(false);
+        audioHint.textContent = 'Tap "Play Song" to start the music.';
+      });
+    }, 2500);
+  });
+
+  playPauseBtn.addEventListener('click', () => {
+    if(audio.paused){
+      audio.play().then(() => {
+        setPlayingUI(true);
+        audioHint.textContent = 'Playing now 🎶';
+      }).catch(() => {
+        audioHint.textContent = 'Add birthday-song.mp3 next to this file to hear music.';
+      });
+    } else {
+      audio.pause();
+      setPlayingUI(false);
+      audioHint.textContent = 'Paused. Tap play to resume.';
+    }
+  });
+
+  volumeSlider.addEventListener('input', (e) => {
+    audio.volume = parseFloat(e.target.value);
+  });
+
+  audio.addEventListener('ended', () => setPlayingUI(false));
+</script>
+
+</body>
+</html>
